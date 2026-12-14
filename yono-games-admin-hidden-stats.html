@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087c50">
+<title>Yono Games – Game Directory</title>
+<style>
+:root{--green:#087c50;--dark:#07583d;--mint:#eaf6f0;--ink:#18352a;--muted:#66776f;--line:#d8e8df;--gold:#f3c84b}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:980px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dark);font-size:20px}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#0b8a59,#064d37);display:grid;place-items:center;color:white;font-weight:900}
+nav{display:flex;gap:16px;font-size:13px}nav a{color:var(--dark);text-decoration:none;font-weight:700}
+main{max-width:980px;margin:20px auto;padding:0 14px}
+.hero{background:linear-gradient(120deg,#07583d,#0c9662);color:white;border-radius:16px;padding:23px 20px;margin-bottom:20px}
+.hero h1{font-size:25px;line-height:1.2;margin:0 0 8px}.hero p{margin:0;color:#e4f5ec;max-width:650px}
+.notice{background:#fff8df;border:1px solid #f0df9d;border-radius:10px;padding:11px 13px;color:#66521a;font-size:12px;margin:14px 0 20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:20px 2px 10px}.section-head h2{font-size:19px;margin:0;color:var(--dark)}.section-head small{color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.game{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:62px 1fr;gap:11px;align-items:center;box-shadow:0 2px 7px #153b2410}
+.game-icon{width:62px;height:62px;border-radius:13px;display:grid;place-items:center;font-size:29px;color:white;background:linear-gradient(145deg,#0d8a5a,#064b36);box-shadow:inset 0 0 0 2px #ffffff30}
+.game:nth-child(3n) .game-icon{background:linear-gradient(145deg,#e6b72c,#805d08)}.game:nth-child(4n) .game-icon{background:linear-gradient(145deg,#273c35,#0b1712)}
+.game h3{font-size:14px;margin:0 0 2px}.tag{font-size:10px;color:var(--muted)}.stars{color:#d6a91b;font-size:11px;letter-spacing:1px}
+.btn{display:inline-block;margin-top:6px;background:var(--green);color:white;text-decoration:none;border-radius:7px;padding:6px 12px;font-size:11px;font-weight:700}
+.content{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;margin:15px 0}
+.content h2{font-size:19px;color:var(--dark);margin:0 0 8px}.content h3{font-size:15px;color:var(--dark);margin:16px 0 5px}.content p{margin:7px 0;color:#40564b;font-size:13px}
+.info{background:#eff7f2;border-left:4px solid var(--green);padding:11px 13px;border-radius:6px;margin:12px 0;font-size:12px}
+.faq details{border-top:1px solid var(--line);padding:11px 0}.faq summary{font-weight:700;color:var(--dark);cursor:pointer;font-size:13px}.faq p{margin-bottom:0}
+footer{background:#073f2d;color:#dcefe5;margin-top:24px;padding:22px 15px;text-align:center;font-size:12px}
+footer a{color:white}
+@media(min-width:650px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:30px}.hero h1{font-size:30px}}
+@media(max-width:380px){nav{gap:9px;font-size:11px}.game{grid-template-columns:52px 1fr;padding:9px;gap:8px}.game-icon{width:52px;height:52px}}
+
+.brand .logo{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.admin-overlay{position:fixed;inset:0;background:#061b13bb;z-index:10000;display:none;align-items:center;justify-content:center;padding:14px}
+.admin-panel{background:#fff;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:18px;box-shadow:0 20px 70px #0005}
+.admin-panel h2{margin:0 0 12px;color:var(--dark);font-size:20px}
+.admin-panel label{display:block;font-size:12px;font-weight:700;color:#365246;margin:10px 0 4px}
+.admin-panel input,.admin-panel textarea{width:100%;border:1px solid #cbded2;border-radius:8px;padding:10px;font:14px Arial;background:white;color:#18352a}
+.admin-panel textarea{min-height:72px;resize:vertical}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-actions button{border:0;border-radius:8px;padding:9px 13px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+.admin-actions .secondary{background:#e8f1ec;color:#174a35}
+.admin-actions .danger{background:#a72c2c}
+.admin-help{font-size:11px;color:#6a7a71;margin-top:8px}
+.admin-list{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}
+.admin-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf2ee;font-size:13px}
+.admin-list-row button{border:0;border-radius:6px;padding:6px 9px;background:#e8f1ec;color:#174a35;cursor:pointer}
+.admin-list-row button.delete{background:#fbe9e9;color:#9b2929}
+.game-photo{width:62px;height:62px;object-fit:cover;border-radius:13px}
+@media(max-width:380px){.game-photo{width:52px;height:52px}}
+
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand"><div class="logo" id="secretAdminLogo" role="button" aria-label="Logo" tabindex="0">YG</div><span>YONO GAMES</span></div>
+  <nav><a href="#games">Games</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+</div></header>
+<main>
+  <section class="hero">
+    <h1>Latest Yono Games in India</h1>
+    <p>Explore popular mobile game listings, browse game information and find official publisher links in one simple directory.</p>
+  </section>
+  <div class="notice"><strong>Important:</strong> This is an independent demo directory. Game names and listings are examples; no real-money deposits, withdrawals or betting are offered here. Check local laws, age limits and the publisher before installing any app.</div>
+  <div class="section-head" id="games"><h2>Popular Games</h2><small>Browse the collection</small></div>
+  <section class="games" id="gameGrid" aria-label="Game listings">
+    <article class="game"><div class="game-icon">🎮</div><div><h3>Yono Arcade</h3><div class="tag">Arcade · Mobile</div><div class="stars">★★★★★</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🪙</div><div><h3>Lucky Club</h3><div class="tag">Casual · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">♠️</div><div><h3>Teen Patti Play</h3><div class="tag">Card · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🎯</div><div><h3>Win Patti</h3><div class="tag">Casual · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🏆</div><div><h3>Rummy Star</h3><div class="tag">Card · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🌟</div><div><h3>Gold Play</h3><div class="tag">Casual · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🎲</div><div><h3>Yono Games</h3><div class="tag">Game collection</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🍀</div><div><h3>Lucky Winner</h3><div class="tag">Casual · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🃏</div><div><h3>Teen Patti Gold</h3><div class="tag">Card · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">💎</div><div><h3>Royal Club</h3><div class="tag">Casual · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🎰</div><div><h3>Spin Fun</h3><div class="tag">Arcade · Mobile</div><div class="stars">★★★☆☆</div><a class="btn" href="#about">View Details</a></div></article>
+    <article class="game"><div class="game-icon">🧩</div><div><h3>Daily Puzzle</h3><div class="tag">Puzzle · Mobile</div><div class="stars">★★★★☆</div><a class="btn" href="#about">View Details</a></div></article>
+  </section>
+  <section class="content" id="about">
+    <h2>About Yono Games</h2>
+    <p>Welcome to this mobile-friendly game directory. The page layout is designed to help visitors browse game categories and read basic information before visiting a publisher's official website or app store page.</p>
+    <h3>How to choose a game</h3>
+    <p>Review the app publisher, permissions, privacy policy, age rating and recent user feedback. Install apps only from trusted official sources and avoid unknown APK files or links shared by strangers.</p>
+    <div class="info"><strong>Play responsibly:</strong> Some third-party apps may include paid features or real-money play. Such services can carry financial and legal risks. Never treat games as a way to earn guaranteed income.</div>
+    <h3>Download information</h3>
+    <p>The buttons on this sample page are navigation placeholders, not download links. Replace each button with a verified official store or publisher URL before publishing the website.</p>
+  </section>
+  <section class="content faq" id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <details><summary>Is this an official Yono Games website?</summary><p>No. This is a sample website template and is not affiliated with any game publisher or platform.</p></details>
+    <details><summary>Can I download games from this demo?</summary><p>No. Add verified official download links for the specific apps you have permission to list.</p></details>
+    <details><summary>Does this page accept payments?</summary><p>No. It is a static HTML page and has no payment, wallet, deposit or withdrawal system.</p></details>
+    <details><summary>Can I edit the game names?</summary><p>Yes. Open this HTML file in a text editor and change the titles, descriptions and links in each game card.</p></details>
+  </section>
+</main>
+<footer>
+  <div><strong>YONO GAMES</strong> · Independent demo directory</div>
+  <p>18+ where applicable. Follow local laws and each app's terms. No earnings are guaranteed.</p>
+  <div>© 2026 Game Directory</div>
+</footer>
+
+<button class="admin-trigger" id="adminTrigger" aria-label="Admin login" title="Admin">•</button>
+<div class="admin-overlay" id="adminOverlay">
+  <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <h2 id="adminTitle">Admin Panel</h2>
+    <div id="authArea">
+      <p id="authIntro" class="admin-help">Admin access ke liye password set karein ya login karein.</p>
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+      <div class="admin-actions">
+        <button id="authButton" type="button">Continue</button>
+        <button class="secondary" id="closeAdmin" type="button">Close</button>
+      </div>
+      <p class="admin-help">Password isi browser mein save hota hai. Public website par ise secure server login na samjhein.</p>
+    </div>
+    <div id="editorArea" hidden>
+      <form id="gameForm">
+        <input type="hidden" id="editId">
+        <label for="gameName">Game ka naam</label>
+        <input id="gameName" required maxlength="70" placeholder="Jaise: Yono Arcade">
+        <label for="gameDescription">Chhota text / description</label>
+        <textarea id="gameDescription" maxlength="240" placeholder="Game ke baare mein likhein"></textarea>
+        <label for="gameCategory">Category</label>
+        <input id="gameCategory" maxlength="50" placeholder="Arcade · Mobile">
+        <label for="gameImage">Game image upload</label>
+        <input id="gameImage" type="file" accept="image/*">
+        <label for="gameLink">Button link (optional)</label>
+        <input id="gameLink" type="url" placeholder="https://example.com">
+        <div class="admin-actions">
+          <button type="submit">Save Box</button>
+          <button type="button" class="secondary" id="resetForm">New Box</button>
+          <button type="button" class="secondary" id="changePassword">Change Password</button>
+          <button type="button" class="secondary" id="logoutAdmin">Logout</button>
+          <button type="button" class="secondary" id="closeEditor">Close</button>
+        </div>
+      </form>
+      <div class="admin-list" id="adminList"></div>
+      <p class="admin-help">Clicks ka number har game ke naam ke saath yahin dikhega. Yeh count isi browser/device par local save hota hai; alag visitors/devices ke combined live counts ke liye online database/server chahiye.</p>
+      <p class="admin-help">Changes isi browser/device mein save hote hain. Image upload karne par image browser storage mein rakhi jaati hai.</p>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const grid = document.getElementById('gameGrid');
+  const overlay = document.getElementById('adminOverlay');
+  const authArea = document.getElementById('authArea');
+  const editorArea = document.getElementById('editorArea');
+  const authIntro = document.getElementById('authIntro');
+  const passwordInput = document.getElementById('adminPassword');
+  const authButton = document.getElementById('authButton');
+  const form = document.getElementById('gameForm');
+  const $ = id => document.getElementById(id);
+  const defaultGames = [
+    ['Yono Arcade','Arcade · Mobile','🎮'],['Lucky Club','Casual · Mobile','🪙'],
+    ['Teen Patti Play','Card · Mobile','♠️'],['Win Patti','Casual · Mobile','🎯'],
+    ['Rummy Star','Card · Mobile','🏆'],['Gold Play','Casual · Mobile','🌟'],
+    ['Yono Games','Game collection','🎲'],['Lucky Winner','Casual · Mobile','🍀'],
+    ['Teen Patti Gold','Card · Mobile','🃏'],['Royal Club','Casual · Mobile','💎'],
+    ['Spin Fun','Arcade · Mobile','🎰'],['Daily Puzzle','Puzzle · Mobile','🧩']
+  ].map((g,i)=>({id:'default-'+i,name:g[0],category:g[1],description:'',emoji:g[2],image:'',link:''}));
+  let games = [];
+  let unlocked = false;
+  let passwordMode = 'setup';
+  let clickCounts = {};
+  try { clickCounts = JSON.parse(localStorage.getItem('yono_game_click_counts') || '{}') || {}; }
+  catch { clickCounts = {}; }
+  function saveClickCounts() {
+    try { localStorage.setItem('yono_game_click_counts', JSON.stringify(clickCounts)); }
+    catch {}
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('yono_custom_games') || 'null');
+    games = Array.isArray(saved) ? saved : defaultGames;
+  } catch { games = defaultGames; }
+
+  function persist() {
+    try {
+      localStorage.setItem('yono_custom_games', JSON.stringify(games));
+      return true;
+    } catch (e) {
+      alert('Storage full ho sakta hai. Chhoti image use karein (preferably 500 KB se kam).');
+      return false;
+    }
+  }
+  function safeUrl(value) {
+    try {
+      const u = new URL(value);
+      return ['http:','https:'].includes(u.protocol) ? u.href : '#about';
+    } catch { return '#about'; }
+  }
+  function render() {
+    grid.innerHTML = '';
+    games.forEach((g) => {
+      const card = document.createElement('article');
+      card.className = 'game';
+      const visual = document.createElement('div');
+      if (g.image) {
+        const img = document.createElement('img');
+        img.className = 'game-photo'; img.src = g.image; img.alt = g.name || 'Game image';
+        visual.appendChild(img);
+      } else {
+        visual.className = 'game-icon';
+        visual.textContent = g.emoji || '🎮';
+      }
+      const info = document.createElement('div');
+      const title = document.createElement('h3'); title.textContent = g.name || 'Untitled game';
+      const category = document.createElement('div'); category.className = 'tag'; category.textContent = g.category || 'Mobile game';
+      const desc = document.createElement('div'); desc.className = 'tag'; desc.textContent = g.description || '';
+      const btn = document.createElement('a'); btn.className = 'btn'; btn.href = safeUrl(g.link || ''); btn.textContent = 'View Details';
+      btn.addEventListener('click', () => {
+        clickCounts[g.id] = (Number(clickCounts[g.id]) || 0) + 1;
+        saveClickCounts();
+      });
+      info.append(title, category);
+      if (g.description) info.append(desc);
+      info.append(btn); card.append(visual, info); grid.append(card);
+    });
+    renderAdminList();
+  }
+  function renderAdminList() {
+    const list = $('adminList'); list.innerHTML = '';
+    games.forEach(g => {
+      const row = document.createElement('div'); row.className = 'admin-list-row';
+      const name = document.createElement('span');
+      name.textContent = (g.name || 'Untitled') + ' · Clicks: ' + (Number(clickCounts[g.id]) || 0);
+      const actions = document.createElement('span');
+      const edit = document.createElement('button'); edit.textContent = 'Edit';
+      edit.onclick = () => loadForEdit(g.id);
+      const del = document.createElement('button'); del.textContent = 'Delete'; del.className = 'delete';
+      del.onclick = () => {
+        if (confirm('Is box ko delete karna hai?')) {
+          games = games.filter(x => x.id !== g.id);
+          if (persist()) render();
+        }
+      };
+      actions.append(edit, del); row.append(name, actions); list.append(row);
+    });
+  }
+  // Local-file friendly password check. This is a convenience lock only,
+  // not secure authentication; use a server login for a public website.
+  async function digest(text) { return 'local:' + text; }
+  function showAuth() {
+    unlocked = false; authArea.hidden = false; editorArea.hidden = true;
+    passwordMode = localStorage.getItem('yono_admin_hash') ? 'login' : 'setup';
+    authIntro.textContent = passwordMode === 'setup'
+      ? 'Pehli baar admin password set karein.'
+      : 'Admin panel kholne ke liye password daalein.';
+    authButton.textContent = passwordMode === 'setup' ? 'Set Password' : 'Login';
+    passwordInput.value = '';
+  }
+  let logoTapCount = 0;
+  let logoTapTimer = null;
+  function handleLogoTap() {
+    logoTapCount += 1;
+    if (logoTapTimer) clearTimeout(logoTapTimer);
+    logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+    if (logoTapCount >= 5) {
+      logoTapCount = 0;
+      clearTimeout(logoTapTimer);
+      overlay.style.display = 'flex';
+      showAuth();
+    }
+  }
+  $('secretAdminLogo').addEventListener('click', handleLogoTap);
+  $('secretAdminLogo').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleLogoTap(); }
+  });
+  $('closeAdmin').onclick = $('closeEditor').onclick = () => { overlay.style.display='none'; };
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.style.display='none'; });
+  authButton.onclick = async () => {
+    const p = passwordInput.value;
+    if (p.length < 6) return alert('Password kam se kam 6 characters ka rakhein.');
+    const hash = await digest(p);
+    if (passwordMode === 'setup') {
+      localStorage.setItem('yono_admin_hash', hash);
+      alert('Admin password set ho gaya. Ise yaad rakhein.');
+    } else if (hash !== localStorage.getItem('yono_admin_hash')) {
+      return alert('Password galat hai.');
+    }
+    unlocked = true; authArea.hidden = true; editorArea.hidden = false; renderAdminList();
+  };
+  $('logoutAdmin').onclick = showAuth;
+  $('changePassword').onclick = async () => {
+    const oldPass = prompt('Current password daalein:');
+    if (oldPass === null) return;
+    if (await digest(oldPass) !== localStorage.getItem('yono_admin_hash')) return alert('Current password galat hai.');
+    const next = prompt('Naya password (minimum 6 characters):');
+    if (!next || next.length < 6) return alert('Password kam se kam 6 characters ka hona chahiye.');
+    localStorage.setItem('yono_admin_hash', await digest(next));
+    alert('Password update ho gaya.');
+  };
+  function resetForm() { form.reset(); $('editId').value=''; }
+  $('resetForm').onclick = resetForm;
+  function loadForEdit(id) {
+    const g = games.find(x=>x.id===id); if (!g) return;
+    $('editId').value=g.id; $('gameName').value=g.name || '';
+    $('gameDescription').value=g.description || ''; $('gameCategory').value=g.category || '';
+    $('gameLink').value=g.link || ''; $('gameImage').value='';
+    $('gameName').focus();
+  }
+  function readImage(file) {
+    return new Promise((resolve,reject)=>{
+      const reader = new FileReader();
+      reader.onload=()=>resolve(reader.result); reader.onerror=reject; reader.readAsDataURL(file);
+    });
+  }
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (!unlocked) return;
+    const id = $('editId').value || 'game-' + Date.now();
+    const existing = games.find(x=>x.id===id) || {};
+    let image = existing.image || '';
+    const file = $('gameImage').files[0];
+    if (file) {
+      if (!file.type.startsWith('image/')) return alert('Image file select karein.');
+      if (file.size > 900 * 1024) return alert('Image 900 KB se chhoti rakhein.');
+      image = await readImage(file);
+    }
+    const item = {
+      id, name:$('gameName').value.trim(),
+      description:$('gameDescription').value.trim(),
+      category:$('gameCategory').value.trim(),
+      image, link:$('gameLink').value.trim(), emoji:existing.emoji || '🎮'
+    };
+    if (!item.name) return alert('Game ka naam likhein.');
+    if ($('editId').value) games = games.map(x=>x.id===id ? item : x);
+    else games.unshift(item);
+    if (persist()) { render(); resetForm(); alert('Box save ho gaya!'); }
+  };
+  render();
+})();
+</script>
+
+</body>
+</html>
